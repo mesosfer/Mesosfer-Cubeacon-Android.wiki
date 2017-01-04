@@ -31,12 +31,12 @@ beacon.setMajor(1);
 // set beacon minor number
 beacon.setMinor(284);
 // set beacon name
-beacon.setName("Cubeacon")
+beacon.setName("Cubeacon");
 // set beacon custom objects
-beacon.setData("identifier", "Beacon-Red-Front-Gate-1-284")
-beacon.setData("timestamp", new Date())
-beacon.setData("object", new JSONObject())
-beacon.setData("array", new JSONArray())
+beacon.setData("identifier", "Beacon-Red-Front-Gate-1-284");
+beacon.setData("timestamp", new Date());
+beacon.setData("object", new JSONObject());
+beacon.setData("array", new JSONArray());
 // execute save async using callback
 beacon.saveAsync(new SaveCallback() {
         @Override
@@ -88,7 +88,7 @@ MesosferQuery query = MesosferBeacon.getQuery();
 query.whereEqualTo(MesosferBeacon.KEY_NAME, "Beacon-Red-Front-Gate-1-284");
 query.findAsync(new FindCallback() {
     @Override
-    public void done(List list, MesosferException e) {
+    public void done(List<MesosferBeacon> list, MesosferException e) {
         if (e != null) {
             // exception happen, handle the message
             return;
@@ -128,9 +128,10 @@ data.saveAsync(new SaveCallback() {
 });
 ```
 
-### Delete Data ###
+### Delete Beacon ###
 
 To delete a `beacon` from the Mesosfer Cloud, use method `deleteAsync` :
+
 ```java
 // the current beacon object to delete
 MesosferBeacon beacon;
