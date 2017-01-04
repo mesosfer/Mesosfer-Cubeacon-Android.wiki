@@ -28,19 +28,19 @@ MesosferNotification notif = MesosferNotification.createNotification();
 // set beacon
 notif.setBeacon(beacon);
 // set description
-beacon.setDescription("Monday-Notification");
+notif.setDescription("Monday-Notification");
 // set event
-beacon.setEvent(MesosferBeacon.Event.ENTER);
+notif.setEvent(MesosferBeacon.Event.ENTER);
 // set type
-beacon.setType(Type.TEXT);
+notif.setType(Type.TEXT);
 // set custom objects
-beacon.setData("alertTitle", "Hello, good morning.");
-beacon.setData("alertMessage", "How is your weekend? It's great, isn't it? Have a nice day.");
-beacon.setData("timestamp", new Date());
-beacon.setData("object", new JSONObject());
-beacon.setData("array", new JSONArray());
+notif.setData("alertTitle", "Hello, good morning.");
+notif.setData("alertMessage", "How is your weekend? It's great, isn't it? Have a nice day.");
+notif.setData("timestamp", new Date());
+notif.setData("object", new JSONObject());
+notif.setData("array", new JSONArray());
 // execute save async using callback
-beacon.saveAsync(new SaveCallback() {
+notif.saveAsync(new SaveCallback() {
         @Override
         public void done(MesosferException e) {
             // check if there is an exception happen
@@ -59,7 +59,7 @@ beacon.saveAsync(new SaveCallback() {
 If you need to fetch a **Notification** with the latest data that is in the cloud, you can call the `fetchAsync` method like so:
 
 ```java
-// create beacon from existing objecId
+// create notification from existing objecId
 MesosferNotification notif = MesosferNotification.createWithObjectId("notificationObjectId");
 // fetching the notification data
 notif.fetchAsync(new GetCallback() {
@@ -90,7 +90,7 @@ MesosferQuery query = MesosferNotification.getQuery();
 query.whereEqualTo(MesosferNotification.KEY_TYPE, Type.TEXT.name());
 query.findAsync(new FindCallback() {
     @Override
-    public void done(List list, MesosferException e) {
+    public void done(List<MesosferNotification> list, MesosferException e) {
         if (e != null) {
             // exception happen, handle the message
             return;
@@ -108,14 +108,14 @@ Refer to this [link](https://docs.mesosfer.com/android.html#querying-data) to le
 After getting the `notification` data, you can update your data that stored in cloud using method `saveAsync`.
 
 ```java
-MesosferNotification notif; // fetched beacon data
+MesosferNotification notif; // fetched notification data
 // update notification data
-beacon.setEvent(MesosferBeacon.Event.EXIT);
-beacon.setType(Type.IMAGE);
-data.setData("timestamp", new Date());
-data.setData("urlImageAndroid", "http://image.com/image-android-720x1280.png");
-// execute save data
-data.saveAsync(new SaveCallback() {
+notif.setEvent(MesosferBeacon.Event.EXIT);
+notif.setType(Type.IMAGE);
+notif.setData("timestamp", new Date());
+notif.setData("urlImageAndroid", "http://image.com/image-android-720x1280.png");
+// execute save notification data
+notif.saveAsync(new SaveCallback() {
     @Override
     public void done(MesosferException e) {
         // check if there is an exception happen
@@ -129,9 +129,10 @@ data.saveAsync(new SaveCallback() {
 });
 ```
 
-### Delete Data ###
+### Delete Notification ###
 
 To delete a `notification` from the Mesosfer Cloud, use method `deleteAsync` :
+
 ```java
 // the current notification object to delete
 MesosferNotification notif;
