@@ -33,7 +33,7 @@ Let’s say you want to save the `StorylineDetail` described above to the Mesosf
 
 ```java
 // Storyline object
-MesosferStory storyline;
+MesosferStoryline storyline;
 
 // create new Storyline Detail object
 MesosferStorylineDetail detail = MesosferStorylineDetail.createStoryline(storyline);
@@ -150,9 +150,9 @@ To delete a `Storyline` from the Mesosfer Cloud, use method `deleteAsync` :
 
 ```java
 // the current Storyline object to delete
-MesosferStorylineDetail storyline;
+MesosferStorylineDetail detail;
 // execute delete storyline async
-storyline.deleteAsync(new DeleteCallback() {
+detail.deleteAsync(new DeleteCallback() {
     @Override
     public void done(MesosferException e) {
         // check if there is an exception happen
