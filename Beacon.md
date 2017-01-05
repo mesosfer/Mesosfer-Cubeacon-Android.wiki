@@ -112,9 +112,9 @@ beacon.setProximityUUID(UUID.fromString("11111111-2222-3333-4444-555555555555"))
 beacon.setMajor(6);
 beacon.setMinor(7);
 beacon.setName("Beacon-Red-Waiting-Room-6-7");
-data.setData("timestamp", new Date());
+beacon.setData("timestamp", new Date());
 // execute save data
-data.saveAsync(new SaveCallback() {
+beacon.saveAsync(new SaveCallback() {
     @Override
     public void done(MesosferException e) {
         // check if there is an exception happen
