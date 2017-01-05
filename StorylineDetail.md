@@ -7,12 +7,12 @@ Here is some predefined **StorylineDetail** object :
 * **campaign** => `String`, define the campaign type of a storyline.
 * **beacons** => `Array`, define array of beacon of a storyline.
 * **showOn** => `Array`, define array of key and value pairs within day name and boolean state of a storyline.
-* **alertTitle** => `String`, define the alert title of storyline, used for TEXT campaign.
-* **alertMessage** => `String`, define the alert message of storyline, used for TEXT campaign.
-* **urlImageAndroid** => `String`, define the url image for Android of storyline, used for IMAGE campaign.
-* **urlImageiOS** => `String`, define the url image for iOS of storyline, used for IMAGE campaign.
-* **urlPage** => `String`, define the url page of storyline, used for URL campaign.
-* **urlVideo** => `String`, define the url video of storyline, used for VIDEO campaign.
+* **alertTitle** => `String`, define the alert title of storyline, used for **TEXT** campaign.
+* **alertMessage** => `String`, define the alert message of storyline, used for **TEXT** campaign.
+* **urlImageAndroid** => `String`, define the url image for Android of storyline, used for **IMAGE** campaign.
+* **urlImageiOS** => `String`, define the url image for iOS of storyline, used for **IMAGE** campaign.
+* **urlPage** => `String`, define the url page of storyline, used for **URL** campaign.
+* **urlVideo** => `String`, define the url video of storyline, used for **VIDEO** campaign.
 
 #### Predefined Getters & Setters Method ####
 
